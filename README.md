@@ -32,6 +32,7 @@ If you want to know more details, refer the [DocC Style Document](https://mtj092
 - [x] Show scripts on only presenter window (only macOS)
 - [x] Provide `@Phase`, so you can divide a one slide step by step.
 - [x] Export PDF file
+- [x] Use an iPhone as a laser pointer, with no calibration (see [Smartphone laser pointer](Docs/SmartphonePointer.md))
 
 ## Simple Example
 You can create a presentation by SwiftUI like this.

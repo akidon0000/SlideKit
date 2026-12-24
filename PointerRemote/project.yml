@@ -1,0 +1,36 @@
+# XcodeGen spec for the smartphone laser pointer remote.
+#   brew install xcodegen   (once)
+#   cd PointerRemote && xcodegen && open PointerRemote.xcodeproj
+name: PointerRemote
+options:
+  bundleIdPrefix: com.example.slidekit
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  SlideKit:
+    path: ..
+targets:
+  PointerRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    dependencies:
+      - package: SlideKit
+        product: SlideKitPointerRemote
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Pointer
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocalNetworkUsageDescription: Finds SlideKit presentations on this network and sends the pointer position to them.
+        NSBonjourServices:
+          - _slidekitptr._tcp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.slidekit.PointerRemote
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"

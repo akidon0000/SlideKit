@@ -16,6 +16,12 @@ struct SlideKitDemo_macOSApp: App {
     /// Edit slide configurations in SlideConfiguration.swift
     private static let configuration = SlideConfiguration()
 
+    /// Lets an iPhone running PointerRemote move a laser pointer on the slides.
+    private static let pointerHost = SlidePointerHost(
+        slideIndexController: configuration.slideIndexController,
+        slideSize: configuration.size
+    )
+
     /// A presentation content view.
     /// Edit the view if you'd like to set environment, overlay view or background view here.
     var presentationContentView: some View {
@@ -23,6 +29,7 @@ struct SlideKitDemo_macOSApp: App {
             .slideTheme(Self.configuration.theme)
             .foregroundColor(.black) // Edit this color if you want to use another color for text color.
             .background(.white)
+            .slidePointer(Self.pointerHost)
     }
 
     var body: some Scene {
@@ -30,6 +37,7 @@ struct SlideKitDemo_macOSApp: App {
             PresentationView(slideSize: Self.configuration.size) {
                 presentationContentView
             }
+            .onAppear { Self.pointerHost.start() }
         }
         .setupAsPresentationWindow(Self.configuration.slideIndexController) {
             openWindow(id: "presenter")

@@ -9,6 +9,7 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14), .visionOS(.v1), .tvOS(.v17)],
     products: [
         .library(name: "SlideKit", targets: ["SlideKit"]),
+        .library(name: "SlideKitPointerRemote", targets: ["SlideKitPointerRemote"]),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.0.0"),
@@ -20,6 +21,7 @@ let package = Package(
             name: "SlideKit",
             dependencies: [
                 "SlideKitMacros",
+                "SlideKitPointerCore",
                 .product(name: "SwiftSyntaxInk", package: "SyntaxInk"),
                 .product(name: "SyntaxInk", package: "SyntaxInk")
             ]
@@ -31,6 +33,13 @@ let package = Package(
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax")
             ]
         ),
+        // Platform-independent pointer math and wire format, shared by the host and the remote.
+        .target(name: "SlideKitPointerCore"),
+        // The smartphone remote (iOS): Core Motion + Bonjour + WebSocket.
+        .target(
+            name: "SlideKitPointerRemote",
+            dependencies: ["SlideKitPointerCore"]
+        ),
         .testTarget(
             name: "SlideKitTests",
             dependencies: [
@@ -38,6 +47,10 @@ let package = Package(
                 "SlideKitMacros",
                 .product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax")
             ]
+        ),
+        .testTarget(
+            name: "SlideKitPointerCoreTests",
+            dependencies: ["SlideKitPointerCore"]
         )
     ]
 )
