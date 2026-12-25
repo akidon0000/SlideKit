@@ -34,6 +34,29 @@ If you want to know more details, refer the [DocC Style Document](https://mtj092
 - [x] Export PDF file
 - [x] Use an iPhone as a laser pointer, with no calibration (see [Smartphone laser pointer](Docs/SmartphonePointer.md))
 
+## Smartphone pointer: build check
+
+Checked on 2026-12-25 with Xcode 27.1 (Swift 6.4) on an iPhone 17 simulator (iOS 26.2).
+
+| PointerRemote (iPhone app) | SlideKitDemo-iOS |
+|---|---|
+| <img src="Docs/screenshots/pointer-remote/launch.png" width="300" alt="PointerRemote presentation list"> | <img src="Docs/screenshots/demo-ios/launch.png" width="300" alt="SlideKit iOS demo"> |
+
+```sh
+swift test
+cd PointerRemote && xcodegen generate
+xcodebuild build -project PointerRemote.xcodeproj -scheme PointerRemote \
+  -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO
+```
+
+| Target | Result |
+|---|---|
+| `swift test` | 14 tests passed (`SlideKitPointerCoreTests`, 4 suites) |
+| PointerRemote | Builds and launches; no Mac presentation was on the network, so the list is empty |
+| SlideKitDemo-iOS | Builds and launches with a concrete simulator destination. With `generic/platform=iOS Simulator` the x86_64 slice of swift-syntax fails (`_SwiftSyntaxCShims`); this also happens without this branch |
+| SlideKitDemo-macOS | Builds |
+| Pointer over the network with a real iPhone | Not checked |
+
 ## Simple Example
 You can create a presentation by SwiftUI like this.
 
